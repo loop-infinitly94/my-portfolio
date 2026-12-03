@@ -1,381 +1,284 @@
-"use client"
+import { Section } from "@/components/section"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { about, agentic, awards, education, experience, site, skills, stack, stats, work } from "@/lib/content"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Github, Linkedin, Mail, ExternalLink, Menu, X, Code, Sparkles, Rocket } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
-import { useState } from "react"
-import { ExperienceSection } from "@/components/experience-section"
-import { BackgroundElements } from "@/components/background-elements"
+const nav = [
+  { href: "#agentic", label: "Agentic" },
+  { href: "#experience", label: "Experience" },
+  { href: "#work", label: "Work" },
+  { href: "#contact", label: "Contact" },
+]
 
-export default function Portfolio() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+  sameAs: [site.linkedin, site.github],
+}
 
-  const skills = [
-    "TypeScript",
-    "JavaScript",
-    "React",
-    "Next.js",
-    "Redux",
-    "Redux-Saga",
-    "Redux-Toolkit",
-    "React Native",
-    "MicroFrontends",
-    "Module Federation",
-    "Spring Boot",
-    "Node.js",
-    "Express",
-    "HTML/CSS",
-    "jQuery",
-    "Unit Testing",
-    "Jest",
-    "Storybook",
-    "Microservices",
-    "REST API",
-    "OAuth",
-    "JWT",
-    "Keycloak",
-    "CI/CD",
-    "GitHub Actions",
-    "Azure DevOps",
-    "Jenkins",
-    "Docker",
-    "SonarQube",
-    "Webpack",
-    "PostgreSQL",
-    "Oracle",
-  ]
+const primary = site.email ? `mailto:${site.email}` : site.linkedin
 
-  const projects = [
-    {
-      title: "QuickApply Business Banking",
-      description:
-        "Executed a rule-driven journey with prefilled fields based on customer's KYC documents. Integrated OCR and EFR SDKs into onboarding, resulting in a 60% reduction in account opening TAT.",
-      image: "/placeholder.svg?height=200&width=300",
-      technologies: ["React", "Redux-Saga", "Material UI", "Spring Boot", "Oracle", "Google Analytics"],
-      github: "#",
-      live: "https://quickapply.rakbank.ae/digitalbank",
-    },
-    {
-      title: "LIS.analytics: Live Performance Monitoring",
-      description:
-        "Real-time visualization of production data with custom dashboard featuring drag-and-drop capabilities and SVG rendering for comprehensive performance monitoring.",
-      image: "/placeholder.svg?height=200&width=300",
-      technologies: ["React", "Redux-Toolkit", "Chart.js", "Custom Drag & Drop", "SVG"],
-      github: "#",
-      live: "https://www.lisec.com/solutions/software/detail/data-insight/lisanalytics",
-    },
-    {
-      title: "LIS.dispatch",
-      description:
-        "Innovative delivery logistics solution that digitally maps the entire process of delivery planning and delivery with optimized routing and real-time tracking.",
-      image: "/placeholder.svg?height=200&width=300",
-      technologies: ["React", "Redux-Toolkit", "Google Maps API", "Custom Drag & Drop"],
-      github: "#",
-      live: "https://blog.lisec.com/lis-dispatch",
-    }
-  ]
+const sessionLink =
+  site.bookingUrl ?? (site.email ? `mailto:${site.email}?subject=${encodeURIComponent("Session request")}` : site.linkedin)
 
+const contactOptions = [
+  {
+    title: "Send an email",
+    text: "For roles, projects and collaborations.",
+    action: site.email ?? "Message me on LinkedIn",
+    href: primary,
+  },
+  {
+    title: "Book a session",
+    text: "Talk through agentic development, React Native or architecture.",
+    action: site.bookingUrl ? "Pick a time" : "Request a session",
+    href: sessionLink,
+  },
+]
+
+function Points({ items }: { items: string[] }) {
   return (
-    <div className="min-h-screen bg-background relative">
-      <BackgroundElements />
+    <ul className="space-y-2.5">
+      {items.map((item) => (
+        <li key={item} className="relative pl-5 before:absolute before:top-[0.8em] before:left-0 before:h-px before:w-2 before:bg-accent">
+          {item}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-primary/20 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="text-2xl font-bold gradient-text">Portfolio</div>
+export default function Home() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-8">
-              <Link href="#home" className="text-foreground hover:text-primary transition-colors">
-                Home
-              </Link>
-              <Link href="#about" className="text-foreground hover:text-primary transition-colors">
-                About
-              </Link>
-              <Link href="#experience" className="text-foreground hover:text-primary transition-colors">
-                Experience
-              </Link>
-              <Link href="#projects" className="text-foreground hover:text-primary transition-colors">
-                Projects
-              </Link>
-              <Link href="#contact" className="text-foreground hover:text-primary transition-colors">
-                Contact
-              </Link>
-            </div>
-
-            {/* Mobile menu button */}
-            <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
+      <header className="sticky top-0 z-10 border-b border-line bg-paper/85 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-6">
+          <a href="#top" aria-label={site.name} className="font-serif text-2xl whitespace-nowrap">
+            <span className="hidden sm:inline">{site.name}</span>
+            <span className="sm:hidden">SK</span>
+            <span className="text-accent">.</span>
+          </a>
+          <div className="flex items-center gap-3 sm:gap-7">
+            <nav aria-label="Sections" className="flex gap-2.5 text-xs text-muted sm:gap-7 sm:text-sm">
+              {nav.map((item) => (
+                <a key={item.href} href={item.href} className="transition-colors hover:text-ink">
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <ThemeToggle />
           </div>
-
-          {/* Mobile Navigation */}
-          {isMenuOpen && (
-            <div className="md:hidden py-4 border-t border-primary/20">
-              <div className="flex flex-col space-y-4">
-                <Link href="#home" className="text-foreground hover:text-primary transition-colors">
-                  Home
-                </Link>
-                <Link href="#about" className="text-foreground hover:text-primary transition-colors">
-                  About
-                </Link>
-                <Link href="#experience" className="text-foreground hover:text-primary transition-colors">
-                  Experience
-                </Link>
-                <Link href="#projects" className="text-foreground hover:text-primary transition-colors">
-                  Projects
-                </Link>
-                <Link href="#contact" className="text-foreground hover:text-primary transition-colors">
-                  Contact
-                </Link>
-              </div>
-            </div>
-          )}
         </div>
-      </nav>
+      </header>
 
-      {/* Hero Section */}
-      <section id="home" className="pt-20 pb-16 px-4 sm:px-6 lg:px-8 hero-pattern relative">
-        <div className="max-w-7xl mx-auto relative">
-          <div className="text-center py-20">
-            <div className="mb-8">
-              <div className="relative inline-block">
-                <Image
-                  src="/ME.jpeg?height=150&width=150"
-                  alt="Profile"
-                  width={150}
-                  height={150}
-                  className="rounded-full mx-auto mb-8 border-4 border-primary/50 animate-pulse-glow"
-                />
-                <div className="absolute -top-2 -right-2 w-8 h-8 bg-primary rounded-full flex items-center justify-center animate-bounce">
-                  <Sparkles className="h-4 w-4 text-background" />
-                </div>
-              </div>
-            </div>
-            <h1 className="text-4xl sm:text-6xl font-bold mb-6">
-              Hi, I'm <span className="gradient-text">Shyam Kumar</span>
+      <main id="top" className="mx-auto max-w-4xl px-6">
+        <section className="py-16 sm:py-28">
+          <div className="rise">
+            <p className="mb-6 font-mono text-xs tracking-[0.18em] text-muted uppercase">
+              {site.role} · {site.location}
+            </p>
+            <h1 className="font-serif text-5xl leading-[1.02] tracking-tight text-balance sm:text-7xl">
+              I build mobile, web and backend products with <em className="text-accent">agentic development.</em>
             </h1>
-            <p className="text-xl sm:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-              Lead Engineer with 8+ years in frontend and backend development, specializing in React, React Native, and
-              scalable microfrontend architectures
+            <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted">
+              Hi, I’m Shyam. At RAKBANK I’m platforming the personal banking app and building a new business banking
+              experience. Bayni is my personal project.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-primary to-blue-500 hover:from-primary/80 hover:to-blue-500/80 text-white shadow-lg hover:shadow-xl transition-all duration-300"
-                asChild
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm">
+              <a
+                href={primary}
+                className="rounded-full bg-ink px-6 py-3 font-medium text-paper transition-opacity hover:opacity-80"
               >
-                <Link href="#projects" className="flex items-center gap-2">
-                  <Rocket className="h-4 w-4" />
-                  View My Work
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-primary/50 hover:bg-primary/10 bg-transparent"
-                asChild
-              >
-                <Link href="#contact">Get In Touch</Link>
-              </Button>
+                Get in touch
+              </a>
+              <a href={site.linkedin} className="link">
+                LinkedIn
+              </a>
+              <a href={site.github} className="link">
+                GitHub
+              </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* About Section */}
-      <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 gradient-bg relative">
-        <div className="absolute inset-0 grid-pattern opacity-10" />
-        <div className="max-w-7xl mx-auto relative">
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <Code className="h-8 w-8 text-primary" />
-              <h2 className="text-3xl sm:text-4xl font-bold gradient-text">About Me</h2>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line py-12 md:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse justify-end gap-2">
+              <dt className="max-w-40 text-sm leading-snug text-muted">{stat.label}</dt>
+              <dd className="font-serif text-4xl whitespace-nowrap sm:text-5xl">{stat.value}</dd>
             </div>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Results-driven developer with 8+ years in frontend and backend development. Proficient in React, React
-              Native, JavaScript, TypeScript, Spring Boot, and microfrontends. Experienced in Agile teams, stakeholder
-              collaboration, and AI- driven development to enhance code quality, accelerate delivery, and drive
-              innovative software solutions.
-            </p>
-          </div>
+          ))}
+        </dl>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <Card className="card-glow">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-semibold mb-4 gradient-text">My Journey</h3>
-                <p className="text-muted-foreground mb-6">
-                  Currently serving as Lead Engineer at RAKBANK, leading a team of five on scalable React and React
-                  Native projects. With 8+ years of experience spanning from CMS development to modern microfrontend
-                  architectures, I've consistently delivered innovative solutions that drive business value. My
-                  expertise includes implementing AI-driven development practices, establishing coding standards, and
-                  mentoring teams to achieve excellence in software delivery.
-                </p>
-                <div className="flex gap-4">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-primary/50 hover:bg-primary/10 bg-transparent"
-                    asChild
-                  >
-                    <Link href="https://github.com/loop-infinitly94" className="flex items-center gap-2">
-                      <Github className="h-4 w-4" />
-                      GitHub
-                    </Link>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-primary/50 hover:bg-primary/10 bg-transparent"
-                    asChild
-                  >
-                    <Link href="https://www.linkedin.com/in/shyam-kumar94" className="flex items-center gap-2">
-                      <Linkedin className="h-4 w-4" />
-                      LinkedIn
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="card-glow">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-semibold mb-6 gradient-text">Skills & Technologies</h3>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <Badge
-                      key={skill}
-                      variant="secondary"
-                      className="text-sm py-1 px-3 bg-primary/20 text-primary border-primary/30 hover:bg-primary/30 transition-colors"
-                    >
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Section */}
-      <ExperienceSection />
-
-      {/* Projects Section */}
-      <section id="projects" className="py-16 px-4 sm:px-6 lg:px-8 gradient-bg relative">
-        <div className="absolute inset-0 hero-pattern opacity-30" />
-        <div className="max-w-7xl mx-auto relative">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold gradient-text mb-4">Featured Projects</h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Here are some of my recent projects that showcase my skills and experience
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <Card
-                key={index}
-                className="card-glow overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-[1.05] group"
-              >
-                <div className="aspect-video relative overflow-hidden">
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                <CardHeader>
-                  <CardTitle className="flex items-center justify-between">
-                    <span className="gradient-text">{project.title}</span>
-                    <div className="flex gap-2">
-                      <Button size="sm" variant="ghost" className="hover:bg-primary/20" asChild>
-                        <Link href={project.github}>
-                          <Github className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                      <Button size="sm" variant="ghost" className="hover:bg-primary/20" asChild>
-                        <Link href={project.live}>
-                          <ExternalLink className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                    </div>
-                  </CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-1">
-                    {project.technologies.map((tech) => (
-                      <Badge key={tech} variant="outline" className="text-xs border-primary/30 text-primary">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+        <Section id="about" title="About">
+          <div className="space-y-5 font-serif text-2xl leading-snug sm:text-[1.75rem]">
+            {about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8 relative">
-        <div className="absolute inset-0 grid-pattern opacity-20" />
-        <div className="max-w-7xl mx-auto relative">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold gradient-text mb-4">Get In Touch</h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              I'm always interested in new opportunities and collaborations. Let's discuss how we can work together!
-            </p>
-          </div>
+        <Section id="agentic" title="Agentic development">
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {agentic.map((item) => (
+              <li key={item.title}>
+                <h3 className="font-serif text-2xl">{item.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-          <div className="max-w-2xl mx-auto">
-            <Card className="card-glow">
-              <CardContent className="p-8">
-                <div className="text-center space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2 gradient-text">Let's Connect</h3>
-                    <p className="text-muted-foreground">
-                      Feel free to reach out for collaborations or just a friendly hello!
-                    </p>
-                  </div>
+        <Section id="stack" title="Mobile, web & backend">
+          <ul className="-my-6 divide-y divide-line">
+            {stack.map((item) => (
+              <li key={item.title} className="py-6">
+                <h3 className="font-serif text-3xl">{item.title}</h3>
+                <p className="mt-2 font-mono text-xs text-accent">{item.tools}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button
-                      className="bg-gradient-to-r from-primary to-blue-500 hover:from-primary/80 hover:to-blue-500/80 text-white"
-                      asChild
-                    >
-                      <Link href="mailto:shyamkumar2794@gmail.com" className="flex items-center gap-2">
-                        <Mail className="h-4 w-4" />
-                        shyamkumar2794@gmail.com
-                      </Link>
-                    </Button>
-                    <Button variant="outline" className="border-primary/50 hover:bg-primary/10 bg-transparent" asChild>
-                      <Link href="https://www.linkedin.com/in/shyam-kumar94" className="flex items-center gap-2">
-                        <Linkedin className="h-4 w-4" />
-                        LinkedIn
-                      </Link>
-                    </Button>
-                  </div>
+        <Section id="experience" title="Experience">
+          <ol className="space-y-14">
+            {experience.map((job) => (
+              <li key={`${job.company}-${job.role}`}>
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <h3 className="text-lg font-medium">
+                    {job.role} <span className="text-muted">· {job.company}</span>
+                  </h3>
+                  <p className="shrink-0 font-mono text-xs text-muted">
+                    {job.period} · {job.place}
+                  </p>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
+                <div className="mt-3 space-y-4 text-[15px] leading-relaxed text-muted">
+                  <p>{job.summary}</p>
+                  {job.points.length > 0 && <Points items={job.points} />}
+                  {job.more && (
+                    <details className="group">
+                      <summary className="link inline-block cursor-pointer text-sm text-ink">
+                        <span className="group-open:hidden">Show {job.more.length} more</span>
+                        <span className="hidden group-open:inline">Show less</span>
+                      </summary>
+                      <div className="mt-4">
+                        <Points items={job.more} />
+                      </div>
+                    </details>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
 
-      {/* Footer */}
-      <footer className="py-8 px-4 sm:px-6 lg:px-8 border-t border-primary/20 gradient-bg">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-muted-foreground">© 2024 Shyam Kumar. Built with Next.js and Tailwind CSS.</p>
+        <Section id="work" title="Selected work">
+          <ul className="-my-7 divide-y divide-line">
+            {work.map((project) => {
+              const body = (
+                <>
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <h3 className="font-serif text-3xl transition-colors group-hover:text-accent">{project.title}</h3>
+                    <span className="shrink-0 font-mono text-xs text-muted">
+                      {project.org}
+                      {project.href && <span aria-hidden="true"> ↗</span>}
+                    </span>
+                  </div>
+                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">{project.description}</p>
+                  <p className="mt-3 font-mono text-xs text-muted">{project.stack.join(" / ")}</p>
+                </>
+              )
+              return (
+                <li key={project.title}>
+                  {project.href ? (
+                    <a href={project.href} className="group block py-7">
+                      {body}
+                    </a>
+                  ) : (
+                    <div className="py-7">{body}</div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <dl className="space-y-6">
+            {skills.map((skill) => (
+              <div key={skill.group} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <dt className="text-sm font-medium sm:pt-0.5">{skill.group}</dt>
+                <dd className="text-[15px] leading-relaxed text-muted">{skill.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section id="recognition" title="Recognition">
+          <ul className="space-y-6">
+            {awards.map((award) => (
+              <li key={award.detail} className="flex items-baseline justify-between gap-4">
+                <div>
+                  <h3 className="font-medium">{award.title}</h3>
+                  <p className="text-[15px] text-muted">{award.detail} · RAKBANK</p>
+                </div>
+                <span className="font-mono text-xs text-muted">{award.date}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="education" title="Education">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="font-medium">{education.degree}</h3>
+            <span className="font-mono text-xs text-muted">{education.period}</span>
+          </div>
+          <p className="text-[15px] text-muted">{education.school}</p>
+          <p className="mt-4 text-[15px] text-muted">Languages: {education.languages}</p>
+        </Section>
+
+        <Section id="contact" title="Contact">
+          <p className="font-serif text-4xl leading-tight text-balance sm:text-6xl">
+            Have something worth building? <em className="text-accent">Let’s talk.</em>
+          </p>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+            {contactOptions.map((option) => (
+              <li key={option.title}>
+                <a
+                  href={option.href}
+                  className="group flex h-full flex-col rounded-2xl border border-line p-6 transition-colors hover:border-accent"
+                >
+                  <h3 className="font-serif text-2xl">{option.title}</h3>
+                  <p className="mt-2 mb-6 text-[15px] leading-relaxed text-muted">{option.text}</p>
+                  <span className="mt-auto text-sm break-all group-hover:text-accent">{option.action} →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-4xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-muted">
+          <p>
+            © {new Date().getFullYear()} {site.name}
+          </p>
+          <div className="flex gap-6">
+            <a href={site.linkedin} className="link">
+              LinkedIn
+            </a>
+            <a href={site.github} className="link">
+              GitHub
+            </a>
+          </div>
         </div>
       </footer>
-    </div>
+    </>
   )
 }

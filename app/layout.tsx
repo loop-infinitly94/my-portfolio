@@ -1,46 +1,43 @@
-import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
-import './globals.css'
+import type { Metadata } from "next"
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { site } from "@/lib/content"
+import "./globals.css"
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+})
+
+const title = `${site.name} — ${site.role}`
 
 export const metadata: Metadata = {
-  title: 'Shyam | Portfolio',
-  description: 'A showcase of my projects and skills',
-  openGraph: {
-    title: 'Shyam | Portfolio',
-    description: 'A showcase of my projects and skills',
-    url: 'https://shyam-portfolio.vercel.app',
-    siteName: 'Shyam | Portfolio',
-    images: [
-      {
-        url: '/Me.png',
-        width: 1200,
-        height: 630,
-        alt: 'Shyam Portfolio Open Graph Image',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  }
+  metadataBase: new URL(site.url),
+  title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description: site.description, url: "/", siteName: site.name, locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description: site.description },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+// Runs before first paint so the saved or system theme never flashes.
+const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        <style>{`
-html {
-  font-family: ${GeistSans.style.fontFamily};
-  --font-sans: ${GeistSans.variable};
-  --font-mono: ${GeistMono.variable};
-}
-        `}</style>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }
