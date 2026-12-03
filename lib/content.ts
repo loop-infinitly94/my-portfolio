@@ -52,6 +52,31 @@ export const agentic = [
   },
 ]
 
+export const sideProjects = [
+  {
+    title: "Little Lines",
+    kind: "Web app for kids",
+    description: "Calm colouring and letter tracing for ages 3 to 8, with no ads and nothing to download.",
+    stack: ["JavaScript", "Web"],
+    href: null,
+  },
+  {
+    title: "MakeMeRich",
+    kind: "Personal project",
+    description: "A side project of mine.",
+    stack: [],
+    href: null,
+  },
+]
+
+export const loop = [
+  { step: "Story", detail: "Checked for readiness" },
+  { step: "Build", detail: "Agents work across app and backend" },
+  { step: "Test", detail: "End-to-end journeys" },
+  { step: "Review", detail: "Review agents and quality gates" },
+  { step: "Ship", detail: "An engineer approves the pull request" },
+]
+
 export const stack = [
   {
     title: "Mobile",
@@ -77,7 +102,7 @@ export const experience = [
     period: "2024 — Now",
     place: "Dubai",
     summary:
-      "Currently platforming the personal banking app and building a new experience for the business banking app, leading a 5-engineer squad with agentic development built into how we deliver.",
+      "Currently platforming the personal banking app and working on the business banking app, leading a 5-engineer squad with agentic development built into how we deliver.",
     points: [
       "Designed agentic orchestration across the SDLC with custom agents for code review, test generation and documentation, raising delivery velocity by 40–50%.",
       "Built agent workflows for defect triage and fixing, taking reported bugs from analysis to a proposed fix for engineer review.",
@@ -155,8 +180,8 @@ export const work = [
   {
     title: "RAKBANK Business Banking App",
     org: "RAKBANK",
-    description: "Currently building a new experience for business banking customers.",
-    stack: ["Mobile banking", "New experience"],
+    description: "Currently working on RAKBANK’s app for business banking customers.",
+    stack: ["Mobile banking"],
     href: null,
   },
   {
@@ -165,13 +190,6 @@ export const work = [
     description: "An end-to-end KYC journey across web and mobile, designed and built from frontend to backend.",
     stack: ["Web", "Mobile", "Backend"],
     href: null,
-  },
-  {
-    title: "React Native Super App",
-    org: "Open source",
-    description: "A modular monorepo with a host app, a user app and shared code.",
-    stack: ["React Native", "pnpm Workspaces"],
-    href: "https://github.com/loop-infinitly94/rn-superapp",
   },
   {
     title: "QuickApply Business Banking",
