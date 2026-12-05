@@ -1,6 +1,6 @@
 import { Section } from "@/components/section"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { about, awards, education, experience, practice, sideProjects, site, skills, work } from "@/lib/content"
+import { about, awards, education, experience, loop, practice, sideProjects, site, skills, work } from "@/lib/content"
 
 const nav = [
   { href: "#skills", label: "Skills" },
@@ -117,24 +117,46 @@ export default function Home() {
       </header>
 
       <main id="top" className="leading-relaxed">
-        <section className="py-12 sm:py-16">
-          <p className="text-lg font-semibold text-accent">
-            {site.role} in {site.location}
-          </p>
-          <h1 className="mt-3 max-w-3xl text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-5xl sm:leading-[1.1]">
-            I build mobile, web and backend products with{" "}
-            <span className="underline decoration-accent decoration-2 underline-offset-[6px]">agentic development.</span>
-          </h1>
-          <p className="mt-6 max-w-[65ch] text-lg">
-            I’m Shyam. {about[0]} At RAKBANK I’m platforming the personal banking app and currently working on business
-            banking. Bayni is my personal project.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href="#contact" className="rounded-md bg-ink px-5 py-3 font-semibold text-paper hover:opacity-85">
-              Get in touch
-            </a>
-            <Links />
+        <section className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_20rem] lg:items-center">
+          <div>
+            <p className="text-lg font-semibold text-accent">
+              {site.role} in {site.location}
+            </p>
+            <h1 className="mt-3 max-w-3xl text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-5xl sm:leading-[1.1]">
+              I build mobile, web and backend products with{" "}
+              <span className="underline decoration-accent decoration-2 underline-offset-[6px]">agentic development.</span>
+            </h1>
+            <p className="mt-6 max-w-[65ch] text-lg">
+              I’m Shyam. {about[0]} At RAKBANK I’m platforming the personal banking app and currently working on business
+              banking. Bayni is my personal project.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a href="#contact" className="rounded-md bg-ink px-5 py-3 font-semibold text-paper hover:opacity-85">
+                Get in touch
+              </a>
+              <Links />
+            </div>
           </div>
+
+          <figure className="rounded-lg border border-line">
+            <figcaption className="border-b border-line px-5 py-3.5 font-semibold">My delivery loop</figcaption>
+            <ol className="px-5 py-2">
+              {loop.map((item, index) => (
+                <li key={item.step} className="relative flex gap-4 py-3">
+                  {index < loop.length - 1 && <span aria-hidden="true" className="absolute top-8 -bottom-3 left-[5px] w-px bg-line" />}
+                  <span
+                    aria-hidden="true"
+                    className="signal mt-1.5 size-[11px] shrink-0 rounded-full border border-muted"
+                    style={{ animationDelay: `${index * 1.5}s` }}
+                  />
+                  <div>
+                    <p className="font-semibold">{item.step}</p>
+                    <p className="text-sm leading-snug text-muted">{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </figure>
         </section>
 
         <Section id="skills" title="Skills">

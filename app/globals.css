@@ -62,7 +62,27 @@
   }
 }
 
+@keyframes signal {
+  0%,
+  18% {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  30%,
+  100% {
+    background: transparent;
+    border-color: var(--muted);
+  }
+}
+
+@utility signal {
+  animation: signal 7.5s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .signal {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

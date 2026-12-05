@@ -121,6 +121,14 @@ export const work = [
   },
 ]
 
+export const loop = [
+  { step: "Story", detail: "Checked for readiness" },
+  { step: "Build", detail: "Agents work across app and backend" },
+  { step: "Test", detail: "End-to-end journeys" },
+  { step: "Review", detail: "Review agents and quality gates" },
+  { step: "Ship", detail: "An engineer approves the pull request" },
+]
+
 // The skills table near the top of the page. "core" is what a reader should spot first.
 export const skills = [
   {
