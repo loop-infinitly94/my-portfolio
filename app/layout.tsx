@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Schibsted_Grotesk } from "next/font/google"
 import { site } from "@/lib/content"
 import "./globals.css"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" })
 
-const title = `${site.name} — ${site.role}`
+const title = `${site.name}, ${site.role}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={schibsted.variable}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

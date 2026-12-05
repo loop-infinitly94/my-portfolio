@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 import { site } from "@/lib/content"
 
-export const alt = `${site.name} — ${site.role}`
+export const alt = `${site.name}, ${site.role}`
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -16,18 +16,18 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#faf8f4",
-          color: "#181715",
+          background: "#ffffff",
+          color: "#17191c",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#68635b" }}>shyamportfolio.dev</div>
+        <div style={{ display: "flex", fontSize: 28, color: "#5b626b" }}>shyamportfolio.dev</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 104, letterSpacing: -3 }}>{site.name}</div>
-          <div style={{ display: "flex", fontSize: 40, color: "#a65705" }}>
+          <div style={{ display: "flex", fontSize: 40, color: "#1d4fc4" }}>
             {`${site.role} · ${site.location}`}
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#68635b" }}>
+        <div style={{ display: "flex", fontSize: 28, color: "#5b626b" }}>
           React Native · Web · Spring Boot · Node.js · Python
         </div>
       </div>

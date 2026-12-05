@@ -14,42 +14,14 @@ export const site = {
 }
 
 export const about = [
-  "I have 10 years of IT experience and work across the whole product: React Native apps, React and Next.js on the web, and backends in Spring Boot, Node.js and Python.",
-  "I lead a squad of five engineers, and I put agents to work on real delivery: building features, fixing bugs and testing end to end, with engineers reviewing what ships.",
+  "I have 10 years of experience in IT and I work across the whole product: React Native apps, React and Next.js on the web, and backends in Spring Boot, Node.js and Python.",
 ]
 
-export const stats = [
-  { value: "10", label: "years in IT" },
-  { value: "40–50%", label: "faster team delivery with agentic workflows" },
-  { value: "40%+", label: "fewer bugs reaching code review" },
-  { value: "~40%", label: "less design-to-code handoff time" },
-]
-
-export const agentic = [
-  {
-    title: "Feature development",
-    text: "Stories pass a readiness check, then agents implement them across app and backend and open pull requests for review.",
-  },
-  {
-    title: "Bug fixing",
-    text: "Agents pick up defects, read the screenshots, trace each one to frontend or backend, and propose a fix as its own pull request.",
-  },
-  {
-    title: "End-to-end testing",
-    text: "Maestro journeys for React Native, with 35 flows in Bayni, plus Playwright and Cypress for web.",
-  },
-  {
-    title: "Review and guardrails",
-    text: "Custom agents for code review, test generation and documentation, backed by SonarQube gates and lint rules in CI.",
-  },
-  {
-    title: "Figma to code",
-    text: "AI-assisted design-to-code workflows that cut repetitive handoff work.",
-  },
-  {
-    title: "Agent tooling",
-    text: "Custom MCP servers and agent workflows built around Claude Code and GitHub Copilot.",
-  },
+// Agentic development, written as prose.
+export const practice = [
+  "Agentic development is part of how I deliver. Once a story is clear enough to build, agents implement it across the app and the backend and open a pull request. An engineer reads it and decides whether it ships.",
+  "Bugs go the same way. An agent reads the report and its screenshots, works out whether the fault is in the frontend or the backend, and proposes a fix for review.",
+  "Testing runs end to end, with Maestro for React Native (35 flows in Bayni) and Playwright and Cypress for the web. Around that I build review agents, MCP servers and Figma-to-code workflows using Claude Code and GitHub Copilot.",
 ]
 
 export const sideProjects = [
@@ -69,178 +41,137 @@ export const sideProjects = [
   },
 ]
 
-export const loop = [
-  { step: "Story", detail: "Checked for readiness" },
-  { step: "Build", detail: "Agents work across app and backend" },
-  { step: "Test", detail: "End-to-end journeys" },
-  { step: "Review", detail: "Review agents and quality gates" },
-  { step: "Ship", detail: "An engineer approves the pull request" },
-]
-
-export const stack = [
-  {
-    title: "Mobile",
-    tools: "React Native · Expo",
-    text: "iOS and Android apps from one codebase, with end-to-end tests in Maestro.",
-  },
-  {
-    title: "Web",
-    tools: "React · Next.js · TypeScript",
-    text: "Design systems, Storybook libraries and microfrontends with Module Federation.",
-  },
-  {
-    title: "Backend",
-    tools: "Spring Boot · Node.js · NestJS · Python · FastAPI",
-    text: "REST APIs, microservices, Kafka, secure auth, and PostgreSQL, Oracle or MongoDB.",
-  },
-]
-
 export const experience = [
   {
     company: "RAKBANK",
     role: "Lead Engineer",
-    period: "2024 — Now",
-    place: "Dubai",
+    period: "2024 to now",
     summary:
-      "Currently platforming the personal banking app and working on the business banking app, leading a 5-engineer squad with agentic development built into how we deliver.",
-    points: [
-      "Designed agentic orchestration across the SDLC with custom agents for code review, test generation and documentation, raising delivery velocity by 40–50%.",
-      "Built agent workflows for defect triage and fixing, taking reported bugs from analysis to a proposed fix for engineer review.",
-      "Set up E2E automation with Maestro for React Native and Playwright and Cypress for web.",
-      "Designed and built a business banking KYC journey across web and mobile, frontend and backend.",
-      "Led end-to-end delivery of the Core Payments Module across 6 payment types: AANI (UAE Instant Payments), local transfers, SWIFT, RMT, cash pickup and e-wallet.",
-    ],
-    more: [
-      "Own the shared React component library and design system, documented in Storybook and consumed across squads.",
-      "Architected a microfrontend foundation with Nx, Module Federation and Yarn Workspaces so teams deploy banking features independently.",
-      "Improved load performance across microfrontend modules through code splitting, lazy loading and dependency audits.",
-      "Designed secure authentication with Keycloak (OAuth 2.0/OIDC, JWT), with standards enforced across all services.",
-      "Reduced bugs reaching code review by 40%+ with SonarQube quality gates and custom lint rules in CI/CD.",
-      "Introduced AI-assisted Figma-to-code workflows, cutting repetitive handoff time by about 40%.",
-      "Run technical design and code reviews, defined the squad's coding standards, and evaluate vendor SDKs for compliance, performance and security.",
-    ],
+      "Currently platforming the personal banking app and working on the business banking app. I lead an engineering squad and bring agentic development into how we deliver.",
   },
   {
     company: "RAKBANK",
     role: "Senior Engineer",
     period: "2023",
-    place: "Dubai",
-    summary: "Led the business banking onboarding journey with React, Redux Toolkit, Redux-Saga and Spring Boot.",
-    points: [
-      "Cut account opening turnaround time by 60% by integrating OCR and face recognition SDKs.",
-      "Automated onboarding with rule-driven prefilled fields from KYC data.",
-      "Built microservices for customer authenticity validation, liveness checks and trade licence verification.",
-    ],
+    summary: "Led business banking onboarding work with React and Spring Boot.",
   },
   {
     company: "Lisec Automation",
-    role: "Team Lead & Senior Developer",
-    period: "2021 — 2023",
-    place: "Dubai",
-    summary: "Led and mentored a development team building SaaS products.",
-    points: [
-      "Designed scalable React architectures and oversaw delivery, including a custom drag-and-drop dashboard.",
-      "Ran Git workflows, Agile ceremonies and release cycles; integrated third-party SDKs and charting libraries.",
-    ],
+    role: "Team Lead and Senior Developer",
+    period: "2021 to 2023",
+    summary: "Led and mentored a team building SaaS products, including a custom drag-and-drop dashboard.",
   },
   {
     company: "Lisec Automation",
     role: "Web Developer",
-    period: "2017 — 2021",
-    place: "Dubai",
-    summary: "Led development of a reusable React UI framework with Redux and Flux, and integrated Jenkins CI/CD.",
-    points: [],
+    period: "2017 to 2021",
+    summary: "Led development of a reusable React UI framework and set up Jenkins CI/CD.",
   },
   {
     company: "Ebizon NetInfo",
     role: "Software Analyst",
-    period: "2016 — 2017",
-    place: "Noida",
+    period: "2016 to 2017",
     summary: "Built websites, themes and plugins on WordPress and Drupal with a PHP backend.",
-    points: [],
   },
 ]
 
 export const work = [
   {
     title: "Bayni",
-    org: "Personal project",
+    org: "Personal project, in development",
     description:
-      "My own product, in development: a business app for creators with brand deals, invoices and payments, calendar, contract checks and media kit. React Native app, React web app and a Python backend, with agentic feature work, bug fixing and E2E tests.",
+      "My own product: a business app for creators, covering brand deals, invoices and payments, calendar, contract checks and a media kit. It has a React Native app, a React web app and a Python backend.",
     stack: ["React Native", "Expo", "React", "Nx", "Python", "FastAPI", "MongoDB"],
     href: null,
   },
   {
-    title: "RAKBANK Personal Banking App",
+    title: "Personal Banking App",
     org: "RAKBANK",
-    description: "Currently platforming RAKBANK’s app for personal banking customers.",
+    description: "Currently platforming the app for personal banking customers.",
     stack: ["React Native", "Nx", "TypeScript"],
     href: null,
   },
   {
-    title: "RAKBANK Business Banking App",
+    title: "Business Banking App",
     org: "RAKBANK",
-    description: "Currently working on RAKBANK’s app for business banking customers.",
-    stack: ["Mobile banking"],
-    href: null,
-  },
-  {
-    title: "Business Banking KYC",
-    org: "RAKBANK",
-    description: "An end-to-end KYC journey across web and mobile, designed and built from frontend to backend.",
-    stack: ["Web", "Mobile", "Backend"],
+    description: "Currently working on the app for business banking customers.",
+    stack: [],
     href: null,
   },
   {
     title: "QuickApply Business Banking",
     org: "RAKBANK",
-    description:
-      "Rule-driven account opening, prefilled from KYC documents, with OCR and face recognition built in.",
-    stack: ["React", "Redux-Saga", "Spring Boot", "Oracle"],
+    description: "Online account opening for businesses.",
+    stack: ["React", "Spring Boot"],
     href: "https://quickapply.rakbank.ae/digitalbank",
   },
   {
     title: "LIS.analytics",
     org: "Lisec",
-    description: "Live production monitoring with a custom drag-and-drop dashboard and SVG visualisation.",
+    description: "Live production monitoring with a drag-and-drop dashboard.",
     stack: ["React", "Redux Toolkit", "Chart.js", "SVG"],
     href: "https://www.lisec.com/solutions/software/detail/data-insight/lisanalytics",
   },
   {
     title: "LIS.dispatch",
     org: "Lisec",
-    description: "Delivery logistics that maps planning and delivery end to end, with routing and tracking.",
+    description: "Delivery logistics covering planning, routing and tracking.",
     stack: ["React", "Redux Toolkit", "Google Maps API"],
     href: null,
   },
 ]
 
+// The skills table near the top of the page. "core" is what a reader should spot first.
 export const skills = [
-  { group: "Agentic development", items: "Agentic orchestration, feature and bug-fix agents, custom MCP servers, Figma to code, Claude Code, GitHub Copilot" },
-  { group: "Testing & quality", items: "Maestro, Playwright, Cypress, Jest, SonarQube, shift-left testing" },
-  { group: "Mobile", items: "React Native, Expo" },
   {
-    group: "Web",
-    items: "React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, SCSS, Redux Toolkit, RTK Query, Zustand, Storybook",
+    area: "Mobile",
+    summary: "iOS and Android apps from one codebase",
+    core: ["React Native", "Expo", "TypeScript"],
+    also: "Maestro end-to-end tests",
   },
   {
-    group: "Backend & data",
-    items: "Spring Boot, Node.js, NestJS, Python, FastAPI, REST, microservices, event-driven design, Kafka, PostgreSQL, Oracle, MongoDB",
+    area: "Web",
+    summary: "Web apps, design systems and microfrontends",
+    core: ["React", "Next.js", "TypeScript"],
+    also: "JavaScript, HTML, CSS, Tailwind CSS, SCSS, Redux Toolkit, RTK Query, Zustand, Storybook",
   },
-  { group: "Architecture", items: "Nx, Yarn Workspaces, Module Federation, Webpack, Vite, design systems, performance tuning" },
-  { group: "Security & DevOps", items: "OAuth 2.0, OpenID Connect, JWT, Keycloak, GitHub Actions, Azure DevOps, Jenkins, Docker, Sentry, AWS CloudWatch" },
-  { group: "Ways of working", items: "SAFe, Scrum, Kanban, design reviews, mentoring, UAT and release sign-off" },
+  {
+    area: "Backend and data",
+    summary: "APIs, services and the data behind them",
+    core: ["Spring Boot", "Node.js", "Python"],
+    also: "NestJS, FastAPI, REST, microservices, event-driven design, Kafka, PostgreSQL, Oracle, MongoDB",
+  },
+  {
+    area: "Agentic development",
+    summary: "Feature work, bug fixing and testing with agents",
+    core: ["Claude Code", "GitHub Copilot", "MCP servers"],
+    also: "Agentic orchestration, feature and bug-fix agents, Figma to code",
+  },
+  {
+    area: "Testing and quality",
+    summary: "End-to-end coverage and quality gates",
+    core: ["Maestro", "Playwright", "Cypress"],
+    also: "Jest, SonarQube, shift-left testing",
+  },
+  {
+    area: "Architecture and DevOps",
+    summary: "Structure, security and release",
+    core: ["Nx", "Module Federation", "Docker"],
+    also: "Yarn Workspaces, Webpack, Vite, performance tuning, OAuth 2.0, OpenID Connect, JWT, Keycloak, GitHub Actions, Azure DevOps, Jenkins, Sentry, AWS CloudWatch",
+  },
+  {
+    area: "Leading teams",
+    summary: "Squad leadership and delivery",
+    core: ["Mentoring", "Design reviews", "Release sign-off"],
+    also: "SAFe, Scrum, Kanban, UAT",
+  },
 ]
 
-export const awards = [
-  { title: "Winning Performance Award", detail: "Led the business banking onboarding and lending squad", date: "2025" },
-  { title: "Winning Performance Award", detail: "Delivered the customer satisfaction module", date: "2025" },
-  { title: "Best Performer", detail: "Revamped the business banking onboarding journey", date: "2024" },
-]
+export const awards = "At RAKBANK I received the Winning Performance Award twice in 2025 and Best Performer in 2024."
 
 export const education = {
   degree: "B.Tech, Computer Science",
   school: "University of Kerala, India",
-  period: "2012 — 2016",
+  period: "2012 to 2016",
   languages: "English (fluent), Hindi, Malayalam",
 }

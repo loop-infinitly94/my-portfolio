@@ -1,21 +1,14 @@
-export function Section({
-  id,
-  title,
-  intro,
-  children,
-}: {
-  id: string
-  title: string
-  intro?: string
-  children: React.ReactNode
-}) {
+export function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-16 sm:py-24">
-      <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="grid gap-6 border-t border-line py-12 md:grid-cols-[13rem_1fr] md:gap-10 md:py-16"
+    >
+      <h2 id={`${id}-title`} className="text-2xl leading-tight font-semibold tracking-[-0.015em] text-balance">
         {title}
       </h2>
-      {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
-      <div className="mt-10 sm:mt-14">{children}</div>
+      <div className="min-w-0">{children}</div>
     </section>
   )
 }
