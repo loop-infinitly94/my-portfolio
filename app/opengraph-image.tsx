@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 import { site } from "@/lib/content"
 
-export const alt = `${site.name}, ${site.role}`
+export const alt = `${site.name} | ${site.headline}`
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -26,9 +26,10 @@ export default function Image() {
           <div style={{ display: "flex", fontSize: 40, color: "#1d4fc4" }}>
             {`${site.role} · ${site.location}`}
           </div>
+          <div style={{ display: "flex", fontSize: 32, marginTop: 12 }}>{site.focus.join(" · ")}</div>
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#5b626b" }}>
-          React Native · Web · Spring Boot · Node.js · Python
+          10 years · React · React Native · Java / Spring Boot · Claude Code
         </div>
       </div>
     ),

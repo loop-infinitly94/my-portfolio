@@ -1,10 +1,12 @@
+import { existsSync } from "node:fs"
+import { join } from "node:path"
 import { Section } from "@/components/section"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { about, awards, education, experience, loop, practice, sideProjects, site, skills, work } from "@/lib/content"
+import { about, awards, education, experience, loop, personalProjects, practice, projects, site, skills } from "@/lib/content"
 
 const nav = [
   { href: "#skills", label: "Skills" },
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ]
@@ -15,18 +17,25 @@ const personSchema = {
   name: site.name,
   jobTitle: site.role,
   url: site.url,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  knowsLanguage: education.languages.split(", "),
   address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
   sameAs: [site.linkedin, site.github],
 }
 
-const sessionLink =
-  site.bookingUrl ?? (site.email ? `mailto:${site.email}?subject=${encodeURIComponent("Session request")}` : null)
+const sessionLink = site.bookingUrl ?? `mailto:${site.email}?subject=${encodeURIComponent("Session request")}`
+
+const hasResume = existsSync(join(process.cwd(), "public", site.resume))
 
 const contactLinks = [
-  ...(site.email ? [{ label: site.email, href: `mailto:${site.email}` }] : []),
-  ...(sessionLink ? [{ label: "Book a session", href: sessionLink }] : []),
+  { label: site.email, href: `mailto:${site.email}` },
+  { label: site.phone, href: `tel:${site.phone.replaceAll(" ", "")}` },
+  { label: "Book a session", href: sessionLink },
   { label: "LinkedIn", href: site.linkedin },
   { label: "GitHub", href: site.github },
+  ...(hasResume ? [{ label: "Download résumé", href: site.resume }] : []),
 ]
 
 function Links() {
@@ -60,32 +69,31 @@ function Entry({
   meta,
   aside,
   text,
+  points,
   stack = [],
-  href,
 }: {
   title: string
   meta: string
   aside?: string
-  text: string
+  text?: string
+  points?: string[]
   stack?: string[]
-  href?: string | null
 }) {
   return (
     <li className="border-t border-line py-7 first:border-t-0 first:pt-0 last:pb-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-        <h3 className="text-lg font-semibold">
-          {href ? (
-            <a href={href} className="link">
-              {title}
-            </a>
-          ) : (
-            title
-          )}
-        </h3>
+        <h3 className="text-lg font-semibold">{title}</h3>
         {aside && <p className="text-sm text-muted tabular-nums">{aside}</p>}
       </div>
       <p className="text-sm text-muted">{meta}</p>
-      <p className="mt-2 max-w-[65ch]">{text}</p>
+      {text && <p className="mt-2 max-w-[65ch]">{text}</p>}
+      {points && (
+        <ul className="mt-3 max-w-[65ch] list-disc space-y-2 pl-5 marker:text-muted">
+          {points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
       {stack.length > 0 && (
         <div className="mt-3">
           <Tags items={stack} />
@@ -120,16 +128,19 @@ export default function Home() {
         <section className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_20rem] lg:items-center">
           <div>
             <p className="text-lg font-semibold text-accent">
-              {site.role} in {site.location}
+              {site.name} · {site.location}
             </p>
             <h1 className="mt-3 max-w-3xl text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-5xl sm:leading-[1.1]">
-              I build mobile, web and backend products with{" "}
-              <span className="underline decoration-accent decoration-2 underline-offset-[6px]">agentic development.</span>
+              {site.role}
+              <span className="mt-2 block text-2xl leading-snug sm:text-3xl">
+                {site.focus[0]} and{" "}
+                <span className="underline decoration-accent decoration-2 underline-offset-[6px]">
+                  <span className="whitespace-nowrap">{site.focus[1].split(" ")[0]}</span>{" "}
+                  {site.focus[1].split(" ").slice(1).join(" ")}
+                </span>
+              </span>
             </h1>
-            <p className="mt-6 max-w-[65ch] text-lg">
-              I’m Shyam. {about[0]} At RAKBANK I’m platforming the personal banking app and currently working on business
-              banking. Bayni is my personal project.
-            </p>
+            <p className="mt-6 max-w-[65ch] text-lg">{about}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a href="#contact" className="rounded-md bg-ink px-5 py-3 font-semibold text-paper hover:opacity-85">
                 Get in touch
@@ -163,10 +174,7 @@ export default function Home() {
           <dl>
             {skills.map((skill) => (
               <div key={skill.area} className="grid gap-3 border-t border-line py-5 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[14rem_1fr] sm:gap-6">
-                <dt>
-                  <span className="block font-semibold">{skill.area}</span>
-                  <span className="block text-sm leading-snug text-muted">{skill.summary}</span>
-                </dt>
+                <dt className="font-semibold">{skill.area}</dt>
                 <dd>
                   <Tags items={skill.core} />
                   <p className="mt-2 text-sm text-muted">{skill.also}</p>
@@ -176,18 +184,10 @@ export default function Home() {
           </dl>
         </Section>
 
-        <Section id="work" title="Work">
+        <Section id="work" title="Projects">
           <ul>
-            {work.map((item) => (
-              <Entry key={item.title} title={item.title} meta={item.org} text={item.description} stack={item.stack} href={item.href} />
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="projects" title="Freelance and side projects">
-          <ul>
-            {sideProjects.map((item) => (
-              <Entry key={item.title} title={item.title} meta={item.kind} text={item.description} stack={item.stack} href={item.href} />
+            {projects.map((item) => (
+              <Entry key={item.title} title={item.title} meta={item.org} text={item.description} stack={item.stack} />
             ))}
           </ul>
         </Section>
@@ -195,15 +195,26 @@ export default function Home() {
         <Section id="experience" title="Experience">
           <ol>
             {experience.map((job) => (
-              <Entry key={`${job.company}-${job.role}`} title={job.role} meta={job.company} aside={job.period} text={job.summary} />
+              <Entry key={`${job.company}-${job.role}`} title={job.role} meta={job.company} aside={job.period} points={job.points} />
             ))}
           </ol>
-          <div className="mt-9 max-w-[65ch] space-y-3 border-t border-line pt-7">
-            <p>{awards}</p>
-            <p>
-              {education.degree}, {education.school}, {education.period}. Languages: {education.languages}.
-            </p>
-          </div>
+        </Section>
+
+        <Section id="personal" title="Personal projects">
+          <ul>
+            {personalProjects.map((item) => (
+              <Entry key={item.title} title={item.title} meta={item.org} text={item.description} stack={item.stack} />
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="awards" title="Awards and education">
+          <ul>
+            {awards.map((award) => (
+              <Entry key={award.title} title={award.title} meta={award.when} text={award.detail} />
+            ))}
+            <Entry title={education.degree} meta={education.school} aside={education.period} text={`Languages: ${education.languages}.`} />
+          </ul>
         </Section>
 
         <Section id="agentic" title="How I work">
