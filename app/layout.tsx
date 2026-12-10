@@ -5,7 +5,7 @@ import "./globals.css"
 
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" })
 
-const title = `${site.name}, ${site.role}`
+const title = `${site.name} | ${site.headline}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

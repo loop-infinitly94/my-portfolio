@@ -7,4 +7,4 @@ npm install
 npm run dev
 ```
 
-All text lives in `lib/content.ts`. The contact email comes from `NEXT_PUBLIC_CONTACT_EMAIL` (see `.env.example`).
+All text lives in `lib/content.ts`. `NEXT_PUBLIC_CONTACT_EMAIL` optionally overrides the contact email (see `.env.example`). To show the résumé download link, add `public/Shyam_Kumar_CV_2026.pdf` and rebuild.
