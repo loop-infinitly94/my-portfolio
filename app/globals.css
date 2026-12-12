@@ -33,7 +33,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 1.5rem;
   }
 
   body {
@@ -62,27 +62,83 @@
   }
 }
 
-@keyframes signal {
-  0%,
-  18% {
-    background: var(--accent);
-    border-color: var(--accent);
+/* Motion. Everything is visible without it; see components/reveal.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
-  30%,
-  100% {
-    background: transparent;
-    border-color: var(--muted);
+  .session.on li {
+    animation: type-in 0.35s ease-out backwards;
+    animation-delay: calc(var(--i) * 0.45s);
+  }
+  .session.wait li {
+    opacity: 0;
+  }
+  .loop.on li::before {
+    animation: run 7s linear infinite both;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+  .shots img {
+    transition:
+      opacity 0.6s,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s;
+  }
+  .shots.wait img {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .shots img:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 30px -18px rgb(0 0 0 / 0.45);
   }
 }
 
-@utility signal {
-  animation: signal 7.5s linear infinite;
+.loop li {
+  position: relative;
+}
+
+.loop li::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes type-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes run {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  20%,
+  85% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .signal {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }

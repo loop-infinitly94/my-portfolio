@@ -3,8 +3,8 @@
 export const site = {
   name: "Shyam Kumar",
   role: "Lead Software Engineer",
-  headline: "Lead Software Engineer | Full-Stack Fintech | AI-Augmented Engineering",
-  focus: ["Full-stack fintech", "AI-augmented engineering"],
+  headline: "Lead Software Engineer | AI-Augmented Engineering | Full-Stack Fintech",
+  focus: ["AI-augmented engineering", "Full-stack fintech"],
   url: "https://www.shyamportfolio.dev",
   location: "Dubai, UAE",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "shyamkumar2794@gmail.com",
@@ -15,17 +15,104 @@ export const site = {
   // Shown once the file exists in public/.
   resume: "/Shyam_Kumar_CV_2026.pdf",
   description:
-    "Lead Software Engineer in Dubai with 10 years of experience in full-stack fintech and AI-augmented engineering: regulated digital banking across web, mobile and backend.",
+    "Lead Software Engineer in Dubai building multi-agent delivery on Claude Code, with 10 years of full-stack fintech experience across web, mobile and backend.",
 }
 
-export const about =
-  "Lead full-stack engineer with 10 years of experience delivering regulated digital banking across web, mobile and backend. At RAKBANK I build business banking payments, end-to-end digital business account onboarding with KYC/identity verification, and the Java/Spring Boot backend-for-frontend and API gateway behind them. I lead AI-augmented delivery with Claude Code, from a multi-agent, spec-driven SDLC to agentic bug triage and self-fixing nightly E2E. 1,000+ merged pull requests across 30+ repositories since July 2024."
+export const hero = {
+  title: "I build software with teams of AI agents.",
+  intro:
+    "Lead Software Engineer in Dubai. I design multi-agent delivery on Claude Code: a parent agent, specialist subagents, nightly end-to-end runs and human approval gates. 10 years across web, mobile and backend.",
+}
+
+export const results = [
+  { figure: "40–50%", label: "higher team delivery velocity with AI-augmented delivery" },
+  { figure: "60–70%", label: "faster bug-fix delivery with agentic triage" },
+  { figure: "1,000+", label: "merged pull requests across 30+ repositories since July 2024" },
+]
 
 // AI-augmented delivery, written as prose.
 export const practice = [
   "I lead AI-augmented delivery with Claude Code. A multi-agent system with orchestrator, specifier, planner and coder roles works from a spec, with human approval gates along the way.",
   "The same approach covers bugs and testing: agents classify the bug queue and route it to owners, and unattended nightly Maestro runs fix what they can and publish a report.",
   "These workflows have raised team delivery velocity by 40–50% and made bug-fix delivery 60–70% faster.",
+  "Custom skills, slash commands and MCP integrations cut repetitive design-to-code and CI handoff time by about 40%.",
+]
+
+// Illustrated agent sessions. They show the shape of each workflow; they are not real logs.
+export type SessionLine = { kind: "prompt" | "lead" | "sub" | "gate" | "done" | "fail"; who: string; text: string }
+export type Session = { title: string; lines: SessionLine[] }
+
+export const heroSession: Session = {
+  title: "Claude Code",
+  lines: [
+    { kind: "prompt", who: ">", text: "Ship this story" },
+    { kind: "lead", who: "orchestrator", text: "Delegating to 3 subagents" },
+    { kind: "sub", who: "specifier", text: "spec written" },
+    { kind: "sub", who: "planner", text: "tasks planned" },
+    { kind: "sub", who: "coder", text: "code complete" },
+    { kind: "done", who: "maestro", text: "end-to-end passed" },
+    { kind: "gate", who: "human", text: "approved" },
+  ],
+}
+
+export const sessions: Session[] = [
+  {
+    title: "Parent agent and subagents",
+    lines: [
+      { kind: "prompt", who: ">", text: "Build the new feature from the spec" },
+      { kind: "lead", who: "orchestrator", text: "Splitting the work into subagents" },
+      { kind: "sub", who: "specifier", text: "Writes the spec and acceptance checks" },
+      { kind: "sub", who: "planner", text: "Breaks the spec into tasks" },
+      { kind: "gate", who: "human", text: "Plan approved" },
+      { kind: "sub", who: "coder 1", text: "Builds the screen from Figma frames" },
+      { kind: "sub", who: "coder 2", text: "Builds the API contract and endpoint" },
+      { kind: "done", who: "orchestrator", text: "Tests pass. Pull request ready for review" },
+    ],
+  },
+  {
+    title: "Bug triage and fix",
+    lines: [
+      { kind: "lead", who: "triage", text: "Reads and classifies the bug queue" },
+      { kind: "sub", who: "router", text: "Assigns each bug to an owner" },
+      { kind: "sub", who: "fixer", text: "Fixes related bugs in one pull request" },
+      { kind: "sub", who: "evidence", text: "Attaches screenshots and API traces" },
+      { kind: "done", who: "handoff", text: "Sent to QA with build number" },
+    ],
+  },
+  {
+    title: "Nightly end-to-end loop",
+    lines: [
+      { kind: "lead", who: "scheduler", text: "Starts Maestro flows, unattended" },
+      { kind: "fail", who: "maestro", text: "A flow fails on one screen" },
+      { kind: "sub", who: "fixer", text: "Finds the cause and patches it" },
+      { kind: "sub", who: "maestro", text: "Runs the flow again: passed" },
+      { kind: "done", who: "reporter", text: "Publishes report and tester notes" },
+    ],
+  },
+]
+
+// Screenshots are the public App Store listing images.
+export const apps = [
+  {
+    title: "RAKBANK retail app",
+    org: "RAKBANK · React Native",
+    description: "Rebuilt from scratch on the latest React Native with a full rebrand.",
+    shots: [
+      { src: "/apps/retail-1.jpg", alt: "RAKBANK app account overview" },
+      { src: "/apps/retail-2.jpg", alt: "RAKBANK app in-app assistant" },
+    ],
+  },
+  {
+    title: "RAKBANK Business app",
+    org: "RAKBANK · React Native",
+    description:
+      "Migrated from Angular/Cordova to React Native, with a native bridge for document upload and camera permission pre-checks in WebView journeys.",
+    shots: [
+      { src: "/apps/business-1.jpg", alt: "RAKBANK Business welcome screen" },
+      { src: "/apps/business-2.jpg", alt: "RAKBANK Business login type choice" },
+      { src: "/apps/business-3.jpg", alt: "RAKBANK Business biometric login" },
+    ],
+  },
 ]
 
 export const projects = [
@@ -56,13 +143,6 @@ export const projects = [
     description:
       "An internal dashboard, used in testing and production, that shows each application’s end-to-end journey and backend call trace with masked data. Issue-resolution SLAs cut by 30%.",
     stack: ["Grafana", "Loki", "Prometheus", "Tracing"],
-  },
-  {
-    title: "Retail and business mobile app rebuilds",
-    org: "RAKBANK",
-    description:
-      "Rebuilt the retail app from scratch on the latest React Native with a full rebrand, and migrated the business app from Angular/Cordova to React Native. Added a native bridge for document upload and camera permission pre-checks in WebView journeys.",
-    stack: ["React Native", "WebView bridges"],
   },
 ]
 
@@ -149,6 +229,11 @@ export const loop = [
 // The skills table near the top of the page. "core" is what a reader should spot first.
 export const skills = [
   {
+    area: "AI and agentic engineering",
+    core: ["Claude Code", "Multi-agent orchestration", "MCP integrations"],
+    also: "Spec Kit, custom skills and slash commands",
+  },
+  {
     area: "Frontend",
     core: ["TypeScript", "React", "Next.js"],
     also: "Nx, Redux Toolkit/RTK Query, react-hook-form + zod, Tailwind CSS, Storybook, Vitest, i18n (English/Arabic, RTL), microfrontends",
@@ -169,9 +254,9 @@ export const skills = [
     also: "Nx Cloud, Azure DevOps, SonarQube, Grafana, Loki, Prometheus",
   },
   {
-    area: "AI and agentic engineering",
-    core: ["Claude Code", "Multi-agent orchestration", "MCP integrations"],
-    also: "Spec Kit, custom skills and slash commands",
+    area: "Banking domain",
+    core: ["Payments and FX", "KYC and onboarding", "Fraud controls"],
+    also: "Retail and business digital banking, card servicing, Islamic and conventional banking, English/Arabic (RTL)",
   },
 ]
 
